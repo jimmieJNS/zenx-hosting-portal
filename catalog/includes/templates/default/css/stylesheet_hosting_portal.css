@@ -1,0 +1,25 @@
+.hosting-portal{max-width:1040px;margin:auto}
+.hosting-portal .hp-head{background:#102a43;color:#fff;border-radius:14px;padding:24px;margin:14px 0}
+.hosting-portal .hp-head h1{margin:0 0 6px;color:#fff}
+.hosting-portal .hp-head p{margin:0;color:#dbe7f3}
+.hosting-portal .hp-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hosting-portal .hp-nav a{background:#fff;border:1px solid #bcccdc;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;color:#243b53}
+.hosting-portal .hp-nav a.active{background:#0b6bcb;color:#fff;border-color:#0b6bcb}
+.hosting-portal .hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.hosting-portal .hp-card{background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:18px;margin:14px 0}
+.hosting-portal .hp-grid .hp-card{margin:0}
+.hosting-portal .hp-card h2,.hosting-portal .hp-card h3{margin-top:0}
+.hosting-portal .hp-stat{font-size:30px;font-weight:800;color:#0b6bcb;line-height:1.15}
+.hosting-portal .hp-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;background:#eaf2fb;color:#102a43;border:1px solid #bcccdc}
+.hosting-portal .hp-badge.active,.hosting-portal .hp-badge.answered{background:#e6f4ea;color:#14532d;border-color:#a7d7b5}
+.hosting-portal .hp-badge.pending,.hosting-portal .hp-badge.open{background:#fff2df;color:#955100;border-color:#ffd49a}
+.hosting-portal .hp-badge.suspended,.hosting-portal .hp-badge.cancelled,.hosting-portal .hp-badge.closed{background:#f1f5f9;color:#52606d}
+.hosting-portal table{width:100%;border-collapse:collapse;background:#fff}
+.hosting-portal td,.hosting-portal th{border:1px solid #d9e2ec;padding:10px;text-align:left;vertical-align:top}
+.hosting-portal label{display:block;font-weight:700;margin:14px 0 4px}
+.hosting-portal input,.hosting-portal select,.hosting-portal textarea{width:100%;padding:11px;border:1px solid #bcccdc;border-radius:8px;font-size:16px;font-family:inherit;background:#fff}
+.hosting-portal .hp-btn{background:#0b6bcb;color:#fff!important;padding:11px 18px;border-radius:8px;text-decoration:none;display:inline-block;margin:8px 8px 0 0;font-weight:700;border:0;cursor:pointer;font-size:16px}
+.hosting-portal .hp-btn.ghost{background:#fff;color:#0b6bcb!important;border:1px solid #0b6bcb}
+.hosting-portal .hp-msg{border:1px solid #d9e2ec;border-radius:10px;padding:12px 14px;margin:10px 0;background:#f8fafc}
+.hosting-portal .hp-msg.support{background:#eaf2fb}
+.hosting-portal .hp-small{font-size:14px;color:#52606d}
