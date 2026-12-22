@@ -10,7 +10,7 @@ Membership/customer portal for hosting services sold through a Zen Cart store.
 - Control-panel passwords are never stored or emailed by the portal.
 
 ## Install
-Copy `ZenxHostingPortal/v1.0.1/` into `zc_plugins/ZenxHostingPortal/v1.0.1/`, then Admin > Modules > Plugin Manager > Install. The installer creates tables/settings/admin page, syncs the renewal product, and reconciles paid service orders. Then set your portal brand, support email/phone and control-panel URL in Tools > zenX Hosting Portal settings (defaults are blank/generic).
+Copy `ZenxHostingPortal/v1.0.2/` into `zc_plugins/ZenxHostingPortal/v1.0.2/`, then Admin > Modules > Plugin Manager > Install. The installer creates tables/settings/admin page, syncs the renewal product, and reconciles paid service orders. Then set your portal brand, support email/phone and control-panel URL in Tools > zenX Hosting Portal settings (defaults are blank/generic).
 
 ## Upgrade
 Replace the version folder with the new version and run Plugin Manager upgrade. Tables, services, tickets, and settings are preserved.
@@ -32,3 +32,7 @@ None. Email uses the store's own mail settings. The control-panel button links t
 
 ## License
 GPL-2.0-or-later. See LICENSE.
+
+## v1.0.2 (2026-12-21)
+
+admin layout cleanup — How It Works help, service/ticket status badges, sticky save bar and unsaved-changes warning. Layout only — no settings, data or behavior changes.

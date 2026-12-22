@@ -198,6 +198,28 @@ body.zenx-admin-skin.zenx-dark .zenx-hosting-admin .form-control{background:#232
 .zenx-hosting-admin .table>tbody>tr>td{vertical-align:top;padding:8px 12px}
 .zenx-hosting-admin .small{font-size:12px;opacity:.75}
 .zenx-hosting-admin details{margin:8px 0}
+.zxmg-help{border:1px solid #dbe3ec;border-radius:12px;background:#fff;color:#1c2733;padding:12px 16px;margin:14px 0}
+.zxmg-help>summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+.zxmg-help>summary::-webkit-details-marker{display:none}
+.zxmg-help>summary:before{content:"\25B8 ";color:#2b6cb0}
+.zxmg-help[open]>summary:before{content:"\25BE "}
+.zxmg-help div{margin-top:8px}
+.zxmg-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#e8eef5;color:#1b3a5c;font-size:12px;font-weight:700;white-space:nowrap}
+.zxmg-badge.good{background:#dff2e2;color:#14532d}
+.zxmg-badge.warn{background:#fdf0d3;color:#713f12}
+.zxmg-badge.bad{background:#fbe0e0;color:#7f1d1d}
+.zxmg-badge.muted{background:#e5e7eb;color:#374151}
+.zxmg-savebar{position:sticky;bottom:0;z-index:25;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #dbe3ec;border-radius:12px;padding:13px 16px;margin-top:16px;box-shadow:0 -2px 10px rgba(0,0,0,.08);color:#1c2733}
+.zxmg-unsaved{display:none;font-weight:700;color:#92400e;background:#fef3c7;border-radius:999px;padding:5px 13px}
+.zxmg-unsaved.on{display:inline-block}
+body.zenx-admin-skin.zenx-dark .zxmg-help{background:#1e242e;border-color:#39434f;color:#e2e8f0}
+body.zenx-admin-skin.zenx-dark .zxmg-badge{background:#31435a;color:#d6e7f8}
+body.zenx-admin-skin.zenx-dark .zxmg-badge.good{background:#1d4028;color:#b7e4c7}
+body.zenx-admin-skin.zenx-dark .zxmg-badge.warn{background:#4a3a17;color:#f5dfae}
+body.zenx-admin-skin.zenx-dark .zxmg-badge.bad{background:#4a2222;color:#f3c2c2}
+body.zenx-admin-skin.zenx-dark .zxmg-badge.muted{background:#374151;color:#e5e7eb}
+body.zenx-admin-skin.zenx-dark .zxmg-savebar{background:#232b36;border-color:#39434f;color:#e2e8f0}
+body.zenx-admin-skin.zenx-dark .zxmg-unsaved{color:#fde68a;background:#4a3a17}
 </style>
 </head>
 <body>
@@ -207,6 +229,10 @@ body.zenx-admin-skin.zenx-dark .zenx-hosting-admin .form-control{background:#232
 <p>Membership portal tied to store customer accounts. Customers log in with their normal store
 email/password to see services, invoices, renewal, control-panel details, and support tickets.
 Panel passwords are never stored here.</p>
+<details class="zxmg-help"><summary>How It Works</summary><div>
+<p>Customers use their normal store login &mdash; no second portal password &mdash; to see services/domains, renewal dates, invoices, monthly renewal checkout, support tickets and control-panel access details.</p>
+<p>Paid service orders create pending services automatically. A paid renewal auto-extends the renewal date only when the customer has exactly one active hosting service; otherwise it waits below for you to assign it &mdash; the portal never guesses which domain was paid for. Set brand, support email/phone and control-panel URL in Settings; control-panel passwords are never stored or emailed.</p>
+</div></details>
 <div class="stats">
 <?php foreach ($counts as $label => $c) { ?><div class="stat"><strong><?php echo $c; ?></strong><?php echo $e($label); ?></div><?php } ?>
 </div>
@@ -229,11 +255,11 @@ Panel passwords are never stored here.</p>
 <span class="small">#<?php echo (int)$s['customers_id']; ?> · <?php echo $e($s['customers_email_address']); ?></span></td>
 <td><strong><?php echo $e($s['service_name']); ?></strong><br><?php echo $e($s['domain'] ?: 'Domain to confirm'); ?>
 <?php if (!empty($s['orders_id'])) { ?><br><span class="small">Order #<?php echo (int)$s['orders_id']; ?></span><?php } ?></td>
-<td><?php echo $e(ucfirst($s['status'])); ?><br><span class="small"><?php echo $e($s['service_type']); ?></span></td>
+<td><span class="zxmg-badge <?php echo ['active'=>'good','pending'=>'warn','suspended'=>'bad','cancelled'=>'muted'][$s['status']] ?? 'muted'; ?>"><?php echo $e(ucfirst($s['status'])); ?></span><br><span class="small"><?php echo $e($s['service_type']); ?></span></td>
 <td><?php echo $e($s['renewal_date'] ?: '—'); ?></td>
 <td><?php echo $e($s['panel_username'] ?: '—'); ?></td>
 <td><details><summary>Edit</summary>
-<form method="post" action="<?php echo zen_href_link(FILENAME_ZENX_HOSTING_PORTAL); ?>">
+<form method="post" data-zxmg-dirty action="<?php echo zen_href_link(FILENAME_ZENX_HOSTING_PORTAL); ?>">
 <?php echo $tokenField; ?><input type="hidden" name="portal_action" value="save_service">
 <input type="hidden" name="id" value="<?php echo (int)$s['service_id']; ?>">
 <label>Customer ID<input class="form-control" name="customers_id" type="number" value="<?php echo (int)$s['customers_id']; ?>" required></label>
@@ -250,7 +276,7 @@ Panel passwords are never stored here.</p>
 <label>Renewal date<input class="form-control" name="renewal_date" type="date" value="<?php echo $e($s['renewal_date']); ?>"></label>
 <label>Panel username<input class="form-control" name="panel_username" value="<?php echo $e($s['panel_username']); ?>"></label>
 <label>Notes<textarea class="form-control" name="notes" rows="3"><?php echo $e($s['notes']); ?></textarea></label>
-<button class="btn btn-primary" type="submit">Save service</button></form>
+<button class="btn btn-primary" type="submit">Save service</button> <span class="zxmg-unsaved">Unsaved changes</span></form>
 <form method="post" action="<?php echo zen_href_link(FILENAME_ZENX_HOSTING_PORTAL); ?>" onsubmit="return confirm('Remove this service from the portal? Order history stays.')">
 <?php echo $tokenField; ?><input type="hidden" name="portal_action" value="delete_service">
 <input type="hidden" name="id" value="<?php echo (int)$s['service_id']; ?>">
@@ -306,7 +332,7 @@ Panel passwords are never stored here.</p>
 <?php } ?></td>
 <td><?php echo $e(trim($t['customers_firstname'] . ' ' . $t['customers_lastname'])); ?><br>
 <span class="small"><?php echo $e($t['customers_email_address']); ?></span></td>
-<td><?php echo $e(ucfirst($t['status'])); ?><br><span class="small"><?php echo $e($t['priority']); ?></span></td>
+<td><span class="zxmg-badge <?php echo ['open'=>'warn','answered'=>'good','closed'=>'muted'][$t['status']] ?? 'muted'; ?>"><?php echo $e(ucfirst($t['status'])); ?></span><br><span class="small"><?php echo $e($t['priority']); ?></span></td>
 <td><?php echo $e($t['last_modified']); ?></td>
 <td><form method="post" action="<?php echo zen_href_link(FILENAME_ZENX_HOSTING_PORTAL); ?>">
 <?php echo $tokenField; ?><input type="hidden" name="portal_action" value="ticket_reply">
@@ -318,7 +344,7 @@ Panel passwords are never stored here.</p>
 <?php } ?></div>
 
 <div class="card"><h3>Settings</h3>
-<form method="post" action="<?php echo zen_href_link(FILENAME_ZENX_HOSTING_PORTAL); ?>">
+<form method="post" data-zxmg-dirty action="<?php echo zen_href_link(FILENAME_ZENX_HOSTING_PORTAL); ?>">
 <?php echo $tokenField; ?><input type="hidden" name="portal_action" value="settings">
 <label><input type="checkbox" name="ZENX_HOSTING_PORTAL_ENABLED" value="1"
 <?php echo ZenxHostingPortalManager::enabled() ? ' checked' : ''; ?>> Portal enabled</label>
@@ -338,10 +364,20 @@ Panel passwords are never stored here.</p>
 value="<?php echo $e(ZenxHostingPortalManager::setting($key)); ?>"></label>
 <?php } ?>
 </div>
-<button class="btn btn-primary" type="submit">Save settings</button>
+<div class="zxmg-savebar"><button class="btn btn-primary" type="submit">Save settings</button><span class="zxmg-unsaved">Unsaved changes</span></div>
 <p class="small">After changing renewal model/price/category, click Sync renewal product above.</p>
 </form></div>
 </div>
+<script>
+(function(){var dirty=false;
+document.querySelectorAll('form[data-zxmg-dirty]').forEach(function(f){
+  function mark(){dirty=true;var u=f.querySelector('.zxmg-unsaved');if(u)u.classList.add('on');}
+  f.addEventListener('input',mark);f.addEventListener('change',mark);
+  f.addEventListener('submit',function(){dirty=false;});
+});
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
+})();
+</script>
 <?php require DIR_WS_INCLUDES . 'footer.php'; ?>
 </body>
 </html>
