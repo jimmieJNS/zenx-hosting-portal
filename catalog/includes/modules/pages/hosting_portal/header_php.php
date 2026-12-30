@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 /**
  * zenX Hosting Portal: membership/customer portal tied to the store
  * customer account. Login is the normal store login; there is no

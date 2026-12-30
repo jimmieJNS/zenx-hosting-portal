@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 $portalCss = glob(DIR_FS_CATALOG . 'zc_plugins/ZenxHostingPortal/*/catalog/includes/templates/default/css/stylesheet_hosting_portal.css');
 $portalCssUrl = $portalCss ? str_replace(DIR_FS_CATALOG, DIR_WS_CATALOG, $portalCss[0]) : '';
 $portalNav = ['dashboard' => 'Dashboard', 'services' => 'My Services', 'invoices' => 'Invoices',

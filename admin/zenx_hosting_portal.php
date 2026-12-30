@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && !is_file('includes/application_top.php')) { die('Illegal Access'); }
 /** Tools > zenX Hosting Portal: services, tickets, settings. */
 require 'includes/application_top.php';
 global $db, $messageStack;
