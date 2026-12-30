@@ -21,6 +21,7 @@ class ZenxHostingPortalManager
     {
         return [
             'ZENX_HOSTING_PORTAL_ENABLED' => '1',
+            'ZENX_HOSTING_PORTAL_SHOW_ACCOUNT_LINK' => '1',
             'ZENX_HOSTING_PORTAL_BRAND' => 'Hosting Portal',
             'ZENX_HOSTING_PORTAL_SUPPORT_EMAIL' => '',
             'ZENX_HOSTING_PORTAL_SUPPORT_PHONE' => '',

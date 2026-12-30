@@ -10,7 +10,7 @@ Membership/customer portal for hosting services sold through a Zen Cart store.
 - Control-panel passwords are never stored or emailed by the portal.
 
 ## Install
-Copy `ZenxHostingPortal/v1.0.2/` into `zc_plugins/ZenxHostingPortal/v1.0.2/`, then Admin > Modules > Plugin Manager > Install. The installer creates tables/settings/admin page, syncs the renewal product, and reconciles paid service orders. Then set your portal brand, support email/phone and control-panel URL in Tools > zenX Hosting Portal settings (defaults are blank/generic).
+Copy `ZenxHostingPortal/v1.0.4/` into `zc_plugins/ZenxHostingPortal/v1.0.4/`, then Admin > Modules > Plugin Manager > Install. The installer creates tables/settings/admin page, syncs the renewal product, and reconciles paid service orders. Then set your portal brand, support email/phone and control-panel URL in Tools > zenX Hosting Portal settings (defaults are blank/generic).
 
 ## Upgrade
 Replace the version folder with the new version and run Plugin Manager upgrade. Tables, services, tickets, and settings are preserved.
@@ -33,6 +33,14 @@ None. Email uses the store's own mail settings. The control-panel button links t
 ## License
 GPL-2.0-or-later. See LICENSE.
 
-## v1.0.2 (2026-12-21)
+## v1.0.3 (2026-12-21)
 
 admin layout cleanup — How It Works help, service/ticket status badges, sticky save bar and unsaved-changes warning. Layout only — no settings, data or behavior changes.
+
+## v1.0.3 (2026-12-22)
+
+Restored the **Show portal link in My Account** setting (Tools > zenX Hosting Portal > Settings). It was dropped in the v1.0.2 admin cleanup, so the portal link appeared in My Account even when the setting was off. Uncheck it to hide the link; the portal page itself stays available.
+
+## Compatibility and changelog
+
+- **v1.0.4 (2026-12-23):** Zen Cart **2.0.0 through 2.2.3**, PHP 8.0 or later (Zen Cart 2.2.x itself requires PHP 8.2+). Installer compatibility for Zen Cart 2.0.0/2.0.1 (ScriptedInstallHelpers arrived in 2.0.1 and the configuration-group signature changed in 2.1.0). No settings, data or feature changes.

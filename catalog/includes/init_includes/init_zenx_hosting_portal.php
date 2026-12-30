@@ -2,7 +2,9 @@
 /** Add the portal link to My Account for logged-in customers. */
 if (!defined('IS_ADMIN_FLAG')) { die('Illegal Access'); }
 require_once dirname(__DIR__) . '/classes/ZenxHostingPortalManager.php';
-if (!ZenxHostingPortalManager::enabled() || empty($_SESSION['customer_id'])
+if (!ZenxHostingPortalManager::enabled()
+    || ZenxHostingPortalManager::setting('ZENX_HOSTING_PORTAL_SHOW_ACCOUNT_LINK') !== '1'
+    || empty($_SESSION['customer_id'])
     || (($_GET['main_page'] ?? '') !== 'account')) {
     return;
 }

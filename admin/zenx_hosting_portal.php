@@ -42,6 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'settings') {
         hosting_portal_save_setting('ZENX_HOSTING_PORTAL_ENABLED',
             ($_POST['ZENX_HOSTING_PORTAL_ENABLED'] ?? '') === '1' ? '1' : '0');
+        hosting_portal_save_setting('ZENX_HOSTING_PORTAL_SHOW_ACCOUNT_LINK',
+            ($_POST['ZENX_HOSTING_PORTAL_SHOW_ACCOUNT_LINK'] ?? '') === '1' ? '1' : '0');
         foreach (['ZENX_HOSTING_PORTAL_BRAND', 'ZENX_HOSTING_PORTAL_SUPPORT_EMAIL',
                   'ZENX_HOSTING_PORTAL_SUPPORT_PHONE', 'ZENX_HOSTING_PORTAL_PANEL_URL',
                   'ZENX_HOSTING_PORTAL_PRODUCT_PREFIX', 'ZENX_HOSTING_PORTAL_RENEWAL_MODEL',
@@ -348,6 +350,8 @@ Panel passwords are never stored here.</p>
 <?php echo $tokenField; ?><input type="hidden" name="portal_action" value="settings">
 <label><input type="checkbox" name="ZENX_HOSTING_PORTAL_ENABLED" value="1"
 <?php echo ZenxHostingPortalManager::enabled() ? ' checked' : ''; ?>> Portal enabled</label>
+<label><input type="checkbox" name="ZENX_HOSTING_PORTAL_SHOW_ACCOUNT_LINK" value="1"
+<?php echo ZenxHostingPortalManager::setting('ZENX_HOSTING_PORTAL_SHOW_ACCOUNT_LINK') === '1' ? ' checked' : ''; ?>> Show portal link in My Account</label>
 <div class="grid">
 <?php foreach ([
     'ZENX_HOSTING_PORTAL_BRAND' => 'Brand',
